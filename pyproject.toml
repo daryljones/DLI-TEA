@@ -1,0 +1,74 @@
+[project]
+name = "dli-tea"
+version = "1.0.0"
+description = "Digital Loggers Inc. 24-Channel Audio Streamer - Professional communications audio streaming to Icecast"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "DLI-TEA Contributors" }
+]
+keywords = [
+    "audio",
+    "streaming", 
+    "icecast",
+    "communications",
+    "emergency-services",
+    "ftdi",
+    "usb",
+    "digital-loggers"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Other Audience",
+    "Topic :: Multimedia :: Sound/Audio :: Capture/Recording",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+]
+dependencies = [
+    "pyusb>=1.2.1",
+    "pyftdi>=0.54.0",
+    "pydub>=0.25.1",
+    "lameenc>=1.7.0",
+    "requests>=2.25.0",
+    "numpy>=1.21.0",
+    "scipy>=1.7.0",
+    "matplotlib>=3.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+dli-tea = "main_configurable:main"
+dli-tea-simple = "main:main"
+dli-tea-test = "tests.test_dli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/dli-tea"
+Documentation = "https://github.com/your-org/dli-tea/tree/main/docs"
+Repository = "https://github.com/your-org/dli-tea.git"
+Issues = "https://github.com/your-org/dli-tea/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+]

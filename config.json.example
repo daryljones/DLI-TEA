@@ -1,0 +1,134 @@
+{
+  "device": {
+    "name": "Digital Loggers Inc. 16-Channel Audio Recorder",
+    "serial_number": "YOUR_DEVICE_SERIAL",
+    "vendor_id": "0x0403",
+    "product_id": "0x6010",
+    "description": "FT2232H Dual Channel - 16x WM8510G Codecs",
+    "sample_rate": 3049,
+    "bits_per_sample": 16,
+    "total_channels": 16
+  },
+  "global_settings": {
+    "logging_level": "INFO",
+    "chunk_size": 2048,
+    "buffer_size": 65536,
+    "stream_timeout": 10000,
+    "reconnect_attempts": 3,
+    "reconnect_delay": 5,
+    "enable_lcd_control": false,
+    "use_mp3_frame_streamer": false,
+    "use_adaptive_mp3_streamer": false,
+    "use_ultra_low_pulsing_streamer": false,
+    "use_balanced_mp3_streamer": true,
+    "mp3_bitrate": 32,
+    "audio_format": "mp3",
+    "smooth_streaming": {
+      "enable": false,
+      "target_chunk_ms": 256,
+      "max_buffer_ms": 8000,
+      "dc_removal": true,
+      "soft_clipping": true,
+      "timing_stability": true,
+      "anti_pulsing_mode": false,
+      "double_buffer": true
+    }
+  },
+  "default_icecast": {
+    "server": "your-icecast-server.com",
+    "port": 8000,
+    "password": "YOUR_ICECAST_PASSWORD",
+    "username": "source",
+    "description": "Digital Loggers Communications Audio",
+    "genre": "Communications",
+    "public": false,
+    "bitrate": 128,
+    "format": "mp3",
+    "encoding": "utf-8",
+    "audio_format": {
+      "output_format": "mp3",
+      "sample_rate": 8000,
+      "channels": 1,
+      "bit_depth": 16,
+      "quality": "standard"
+    }
+  },
+  "icecast": {
+    "server": "localhost",
+    "port": 8000,
+    "password": "YOUR_ICECAST_PASSWORD",
+    "mount": "/dli_audio.mp3"
+  },
+  "channels": [
+    {
+      "channel_id": 0,
+      "name": "Channel 0",
+      "description": "Audio Channel 0",
+      "enabled": true,
+      "icecast": {
+        "server": "your-icecast-server.com",
+        "port": 8000,
+        "mount": "/channel_0",
+        "password": "YOUR_ICECAST_PASSWORD",
+        "username": "source",
+        "bitrate": 128,
+        "title": "DLI Channel 0 Audio",
+        "description": "Digital Loggers Channel 0",
+        "genre": "Communications",
+        "public": false,
+        "audio_format": {
+          "output_format": "mp3",
+          "sample_rate": 8000,
+          "channels": 1,
+          "bit_depth": 16,
+          "quality": "standard"
+        }
+      },
+      "audio": {
+        "gain": 1.0,
+        "mute": false,
+        "high_pass_filter": true,
+        "noise_gate": false
+      }
+    },
+    {
+      "channel_id": 1,
+      "name": "Channel 1",
+      "description": "Audio Channel 1",
+      "enabled": true,
+      "icecast": {
+        "server": "your-icecast-server.com",
+        "port": 8000,
+        "mount": "/channel_1",
+        "password": "YOUR_ICECAST_PASSWORD",
+        "username": "source",
+        "bitrate": 128,
+        "title": "DLI Channel 1 Audio",
+        "description": "Digital Loggers Channel 1",
+        "genre": "Communications",
+        "public": false,
+        "audio_format": {
+          "output_format": "mp3",
+          "sample_rate": 8000,
+          "channels": 1,
+          "bit_depth": 16,
+          "quality": "standard"
+        }
+      },
+      "audio": {
+        "gain": 1.0,
+        "mute": false,
+        "high_pass_filter": true,
+        "noise_gate": false
+      }
+    }
+  ],
+  "comments": {
+    "device_setup": "Replace 'YOUR_DEVICE_SERIAL' with your actual DLI device serial number (e.g., 'FTWIQIS4')",
+    "icecast_setup": "Replace 'your-icecast-server.com' with your Icecast server hostname/IP",
+    "icecast_password": "Replace 'YOUR_ICECAST_PASSWORD' with your actual Icecast source password",
+    "channels": "Add additional channel configurations as needed (up to 16 channels total)",
+    "lcd_control": "Set 'enable_lcd_control' to false to avoid LCD timeout issues",
+    "audio_settings": "Adjust gain, filters, and audio format settings as needed for your setup"
+  }
+}
